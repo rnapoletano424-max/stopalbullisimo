@@ -1,0 +1,1026 @@
+/* ===================================
+   STILE GENERALE E RESET
+   =================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Variabili CSS per colori */
+:root {
+    /* Colori principali */
+    --primary-color: #2c3e50;      /* Blu scuro */
+    --secondary-color: #3498db;    /* Blu chiaro */
+    --danger-color: #e74c3c;       /* Rosso per pericoli */
+    --success-color: #27ae60;      /* Verde per aiuto */
+    --warning-color: #f39c12;      /* Arancione */
+    --light-bg: #ecf0f1;           /* Grigio chiaro */
+    --text-dark: #2c3e50;          /* Testo scuro */
+    --text-light: #7f8c8d;         /* Testo grigio */
+    --border-color: #bdc3c7;       /* Bordi grigi */
+    
+    /* Font */
+    --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --font-size-base: 16px;
+    --line-height: 1.6;
+}
+
+html, body {
+    font-family: var(--font-main);
+    color: var(--text-dark);
+    line-height: var(--line-height);
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f5f5f5;
+}
+
+/* ===================================
+   NAVIGAZIONE (HEADER FISSO)
+   =================================== */
+
+.navbar {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+}
+
+.logo h1 {
+    color: white;
+    font-size: 1.8rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.nav-menu a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    background-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+/* ===================================
+   CONTENITORE PRINCIPALE
+   =================================== */
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    min-height: calc(100vh - 200px);
+}
+
+/* ===================================
+   SEZIONE HERO (HOME PAGE)
+   =================================== */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    background: white;
+    padding: 3rem;
+    border-radius: 10px;
+    margin-bottom: 3rem;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.hero-content h2 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.hero-content .subtitle {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+}
+
+.hero-image {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive per mobile */
+@media (max-width: 768px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 2rem;
+    }
+    
+    .hero-content h2 {
+        font-size: 1.8rem;
+    }
+    
+    .nav-menu {
+        gap: 0.5rem;
+        justify-content: center;
+    }
+}
+
+/* ===================================
+   BOTTONI
+   =================================== */
+
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.8rem;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    margin: 0.5rem 0.5rem 0.5rem 0;
+}
+
+.btn-primary {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #2980b9;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+}
+
+.btn-secondary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #1a252f;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(44, 62, 80, 0.4);
+}
+
+/* ===================================
+   SEZIONI INFORMATIVE
+   =================================== */
+
+.info-section {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.info-section h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-size: 1.8rem;
+    border-bottom: 3px solid var(--secondary-color);
+    padding-bottom: 0.5rem;
+}
+
+.info-section p {
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+    text-align: justify;
+}
+
+/* ===================================
+   CARD INFORMATIVE (HOME)
+   =================================== */
+
+.cards-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.card {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border-left: 5px solid var(--secondary-color);
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.card h4 {
+    color: var(--primary-color);
+    margin-bottom: 0.8rem;
+    font-size: 1.3rem;
+}
+
+.card p {
+    color: var(--text-light);
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.card a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.card a:hover {
+    color: var(--primary-color);
+}
+
+/* ===================================
+   HEADER PAGINA
+   =================================== */
+
+.page-header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    padding: 3rem 2rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.page-header h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.page-header .description {
+    font-size: 1.1rem;
+    opacity: 0.95;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Varianti di colore per page-header */
+.page-header.danger-bg {
+    background: linear-gradient(135deg, var(--danger-color) 0%, #c0392b 100%);
+}
+
+.page-header.success-bg {
+    background: linear-gradient(135deg, var(--success-color) 0%, #229954 100%);
+}
+
+/* ===================================
+   CONTENUTO SEZIONI
+   =================================== */
+
+.content-section {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.content-section h3 {
+    color: var(--primary-color);
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 3px solid var(--secondary-color);
+    padding-bottom: 0.8rem;
+}
+
+.content-section h4 {
+    color: var(--secondary-color);
+    font-size: 1.3rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.8rem;
+}
+
+.content-section h5 {
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.content-section p {
+    margin-bottom: 1rem;
+    line-height: 1.8;
+    color: var(--text-dark);
+    text-align: justify;
+}
+
+.content-section ul, 
+.content-section ol {
+    margin-left: 2rem;
+    margin-bottom: 1rem;
+}
+
+.content-section li {
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+}
+
+/* ===================================
+   BOX EVIDENZIATI
+   =================================== */
+
+.highlight-box {
+    background: linear-gradient(135deg, rgba(52, 152, 219, 0.1) 0%, rgba(52, 152, 219, 0.05) 100%);
+    border-left: 5px solid var(--secondary-color);
+    padding: 1.5rem;
+    border-radius: 5px;
+    margin: 1.5rem 0;
+}
+
+.highlight-box.danger {
+    background: linear-gradient(135deg, rgba(231, 76, 60, 0.1) 0%, rgba(231, 76, 60, 0.05) 100%);
+    border-left-color: var(--danger-color);
+}
+
+.highlight-box p {
+    margin: 0;
+    line-height: 1.8;
+}
+
+/* ===================================
+   CARD CARATTERISTICHE
+   =================================== */
+
+.feature-card {
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border-left: 5px solid var(--secondary-color);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transform: translateX(5px);
+}
+
+.feature-card h4 {
+    color: var(--primary-color);
+    margin-bottom: 0.8rem;
+    font-size: 1.2rem;
+}
+
+.feature-card p {
+    color: var(--text-dark);
+    margin: 0;
+}
+
+/* ===================================
+   GRID DI MODULI
+   =================================== */
+
+.forms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-box {
+    background: white;
+    border: 2px solid var(--light-bg);
+    padding: 1.5rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.form-box:hover {
+    border-color: var(--secondary-color);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.form-box h5 {
+    color: var(--primary-color);
+    margin-bottom: 0.8rem;
+}
+
+.form-box p {
+    color: var(--text-light);
+    margin: 0;
+}
+
+/* ===================================
+   GRID DI STRUMENTI
+   =================================== */
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.tool-card {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.tool-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.tool-card h5 {
+    color: white;
+    margin-bottom: 0.8rem;
+    font-size: 1.1rem;
+}
+
+.tool-card p {
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+/* ===================================
+   BOX ESEMPI
+   =================================== */
+
+.example-box {
+    border-left: 5px solid var(--danger-color);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 5px;
+    background: rgba(231, 76, 60, 0.05);
+}
+
+.example-box.success {
+    border-left-color: var(--success-color);
+    background: rgba(39, 174, 96, 0.05);
+}
+
+.example-box h5 {
+    color: var(--primary-color);
+    margin-bottom: 0.8rem;
+}
+
+/* ===================================
+   BOX COMPARATIVI
+   =================================== */
+
+.comparison-box {
+    background: white;
+    border-left: 5px solid var(--secondary-color);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 5px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.comparison-box h4 {
+    color: var(--primary-color);
+    margin-bottom: 0.8rem;
+}
+
+.comparison-box p {
+    color: var(--text-dark);
+    margin-bottom: 0.8rem;
+    line-height: 1.8;
+}
+
+.comparison-box p:last-child {
+    margin-bottom: 0;
+}
+
+/* ===================================
+   TABELLA COMPARATIVA
+   =================================== */
+
+.table-responsive {
+    overflow-x: auto;
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+.comparison-table thead {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+}
+
+.comparison-table th {
+    padding: 1.2rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.comparison-table td {
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid var(--light-bg);
+}
+
+.comparison-table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+.comparison-table tbody tr:nth-child(even) {
+    background-color: #fafbfc;
+}
+
+/* ===================================
+   MODULI DETTAGLIATI FORME
+   =================================== */
+
+.form-detailed {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.form-detailed:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.form-header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    padding: 1.5rem;
+}
+
+.form-header.danger {
+    background: linear-gradient(135deg, var(--danger-color) 0%, #c0392b 100%);
+}
+
+.form-header.warning {
+    background: linear-gradient(135deg, var(--warning-color) 0%, #e67e22 100%);
+}
+
+.form-header h3,
+.form-header h4 {
+    color: white;
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.form-content {
+    padding: 1.5rem;
+}
+
+.form-content p {
+    margin-bottom: 1rem;
+    line-height: 1.8;
+}
+
+.form-content p:last-child {
+    margin-bottom: 0;
+}
+
+.form-content ul {
+    margin-left: 2rem;
+    margin-bottom: 1rem;
+}
+
+.form-content li {
+    margin-bottom: 0.5rem;
+}
+
+/* ===================================
+   BOX DI AVVERTIMENTO
+   =================================== */
+
+.warning-box {
+    background: rgba(243, 156, 18, 0.1);
+    border-left: 5px solid var(--warning-color);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 5px;
+}
+
+.warning-box.danger {
+    background: rgba(231, 76, 60, 0.1);
+    border-left-color: var(--danger-color);
+}
+
+.warning-box h4 {
+    color: var(--primary-color);
+    margin-bottom: 0.8rem;
+}
+
+.warning-box ul {
+    margin-left: 2rem;
+}
+
+.warning-box li {
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+}
+
+/* ===================================
+   BOX CONSIGLI
+   =================================== */
+
+.advice-card {
+    background: white;
+    border-left: 5px solid var(--secondary-color);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 5px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.advice-card.protection {
+    border-left-color: var(--success-color);
+}
+
+.advice-card h4 {
+    color: var(--primary-color);
+    margin-bottom: 0.8rem;
+}
+
+.advice-card ul {
+    margin-left: 2rem;
+    list-style-type: disc;
+}
+
+.advice-card li {
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+}
+
+/* ===================================
+   BOX STEP PER PASSO
+   =================================== */
+
+.step-box {
+    background: white;
+    border-left: 5px solid var(--secondary-color);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 5px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+.step-number {
+    background: var(--secondary-color);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.step-box h4 {
+    color: var(--primary-color);
+    margin-bottom: 0.8rem;
+    margin-top: 0;
+}
+
+.step-box p {
+    margin-bottom: 0.8rem;
+}
+
+.step-box ul {
+    margin-left: 2rem;
+    margin-bottom: 0;
+}
+
+.step-box li {
+    margin-bottom: 0.5rem;
+}
+
+/* ===================================
+   BOX LEGALI
+   =================================== */
+
+.legal-box {
+    background: linear-gradient(135deg, rgba(52, 152, 219, 0.05) 0%, rgba(52, 152, 219, 0.02) 100%);
+    border-left: 5px solid var(--secondary-color);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 5px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.legal-box.warning {
+    background: linear-gradient(135deg, rgba(231, 76, 60, 0.05) 0%, rgba(231, 76, 60, 0.02) 100%);
+    border-left-color: var(--danger-color);
+}
+
+.legal-box h4 {
+    color: var(--primary-color);
+    margin-bottom: 0.8rem;
+    margin-top: 0;
+}
+
+.legal-box p {
+    margin-bottom: 0.8rem;
+}
+
+.legal-box ul {
+    margin-left: 2rem;
+    margin-bottom: 0;
+}
+
+.legal-box li {
+    margin-bottom: 0.5rem;
+}
+
+/* ===================================
+   BOX CONTATTI
+   =================================== */
+
+.contact-card {
+    background: white;
+    border: 2px solid var(--light-bg);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.contact-card:hover {
+    border-color: var(--secondary-color);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.contact-card h4 {
+    color: var(--secondary-color);
+    margin-bottom: 0.8rem;
+    font-size: 1.2rem;
+}
+
+.contact-card p {
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+}
+
+.contact-card p strong {
+    color: var(--primary-color);
+}
+
+.contact-card ul {
+    margin-left: 2rem;
+    margin-bottom: 0;
+}
+
+.contact-card li {
+    margin-bottom: 0.3rem;
+    font-size: 0.95rem;
+}
+
+/* ===================================
+   BOX NAVIGAZIONE
+   =================================== */
+
+.navigation-box {
+    background: linear-gradient(135deg, rgba(52, 152, 219, 0.1) 0%, rgba(52, 152, 219, 0.05) 100%);
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+}
+
+.navigation-box p {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+}
+
+.navigation-box a {
+    margin: 0 0.5rem;
+}
+
+/* ===================================
+   FOOTER
+   =================================== */
+
+.footer {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 3rem;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.footer p {
+    margin: 0.5rem 0;
+    font-size: 0.95rem;
+}
+
+.footer p:first-child {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+/* ===================================
+   RESPONSIVE DESIGN
+   =================================== */
+
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+    
+    .nav-container {
+        flex-direction: column;
+        padding: 1rem;
+    }
+    
+    .logo h1 {
+        font-size: 1.4rem;
+        text-align: center;
+        margin-bottom: 1rem;
+    }
+    
+    .nav-menu {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .nav-menu a {
+        text-align: center;
+        display: block;
+    }
+    
+    .page-header {
+        padding: 2rem 1rem;
+    }
+    
+    .page-header h2 {
+        font-size: 1.8rem;
+    }
+    
+    .content-section {
+        padding: 1.5rem;
+    }
+    
+    .step-box {
+        flex-direction: column;
+    }
+    
+    .step-number {
+        align-self: center;
+    }
+    
+    .table-responsive {
+        font-size: 0.85rem;
+    }
+    
+    .comparison-table th,
+    .comparison-table td {
+        padding: 0.8rem;
+    }
+    
+    .tool-card h5 {
+        font-size: 1rem;
+    }
+    
+    .tool-card p {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo h1 {
+        font-size: 1.2rem;
+    }
+    
+    .page-header h2 {
+        font-size: 1.4rem;
+    }
+    
+    .content-section h3 {
+        font-size: 1.4rem;
+    }
+    
+    .btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+        width: 100%;
+    }
+    
+    .hero {
+        padding: 1.5rem;
+    }
+    
+    .hero-content h2 {
+        font-size: 1.5rem;
+    }
+    
+    .comparison-table {
+        font-size: 0.8rem;
+    }
+    
+    .comparison-table th,
+    .comparison-table td {
+        padding: 0.5rem;
+    }
+}
+
+/* ===================================
+   ANIMAZIONI E EFFETTI
+   =================================== */
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card, .content-section, .form-detailed {
+    animation: slideIn 0.5s ease-out;
+}
+
+/* Smooth transitions */
+a, button, .btn, .card, .feature-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Focus states per accessibilità */
+a:focus, button:focus, input:focus {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 2px;
+}
+
+/* Print styles */
+@media print {
+    .navbar, .footer {
+        display: none;
+    }
+    
+    .container {
+        padding: 0;
+    }
+    
+    .content-section {
+        page-break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid var(--border-color);
+    }
+}
